@@ -54,3 +54,6 @@ app.*.map.json
 key.properties
 google-services.json
 GoogleService-Info.plist
+
+# API checkout of the live contract job
+.api/

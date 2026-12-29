@@ -108,6 +108,7 @@ cd android && ./gradlew :app:testDebugUnitTest # Kotlin
 - The newest 500 shipments are kept on the device.
 - Assigning a courier is not in the app. It belongs to the dispatcher's web console.
 - The shift notification exists on Android only.
+- Android is the tested platform. On iOS the app has only been built and started on a simulator.
 - Demo mode starts over at every launch. A real build keeps its data, encrypted.
 - The app is not published in a store. The demo APK is signed with a debug key.
 

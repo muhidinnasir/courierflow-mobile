@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_ground">#FFC43C17</color>
+    <!-- The page colour of the Flutter theme, so that starting up does not flash. -->
+    <color name="page">#FFF6F4EE</color>
+</resources>

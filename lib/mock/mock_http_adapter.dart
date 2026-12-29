@@ -27,6 +27,9 @@ class MockHttpAdapter implements HttpClientAdapter {
   /// is the case a client cannot tell apart from a request that never arrived.
   bool Function(RequestOptions options)? loseResponse;
 
+  /// Answers a matching request with this status before the backend sees it.
+  int? Function(RequestOptions options)? failWith;
+
   final List<RequestOptions> requests = [];
 
   @override
@@ -41,6 +44,9 @@ class MockHttpAdapter implements HttpClientAdapter {
         : await utf8.decodeStream(requestStream);
     await Future<void>.delayed(latency);
     if (offline) throw _connectionError(options);
+    if (failWith?.call(options) case final statusCode?) {
+      return ResponseBody.fromString('', statusCode);
+    }
 
     final response = backend.handle(
       method: options.method,

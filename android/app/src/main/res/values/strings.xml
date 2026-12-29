@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="shift_channel">Shift status</string>
+    <string name="shift_title">You are on shift</string>
+    <plurals name="shift_active_deliveries">
+        <item quantity="one">%d active delivery</item>
+        <item quantity="other">%d active deliveries</item>
+    </plurals>
+    <plurals name="shift_waiting_changes">
+        <item quantity="one">%d change waiting to send</item>
+        <item quantity="other">%d changes waiting to send</item>
+    </plurals>
+</resources>

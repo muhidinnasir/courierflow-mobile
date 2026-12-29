@@ -60,7 +60,14 @@ class Notice extends StatelessWidget {
                   ),
                 ],
               ),
-              if (actions.isNotEmpty) Wrap(spacing: 4, children: actions),
+              if (actions.isNotEmpty)
+                Padding(
+                  // Lines the button labels up with the message.
+                  padding: EdgeInsetsDirectional.only(
+                    start: icon == null ? 0 : 18,
+                  ),
+                  child: Wrap(spacing: 4, children: actions),
+                ),
             ],
           ),
         ),

@@ -18,7 +18,7 @@ trap 'rm -rf "$logs"' EXIT
 format=$!
 "${flutter[@]}" analyze --no-pub >"$logs/analyze" 2>&1 &
 analyze=$!
-"${flutter[@]}" test --no-pub --reporter=compact >"$logs/test" 2>&1 &
+"${flutter[@]}" test --no-pub --reporter=failures-only >"$logs/test" 2>&1 &
 tests=$!
 
 failed=0
@@ -28,7 +28,7 @@ for check in "format:$format" "analyze:$analyze" "test:$tests"; do
   else
     failed=1
     echo "FAIL  ${check%%:*}"
-    tail -n 60 "$logs/${check%%:*}" | tr '\r' '\n'
+    tail -n 40 "$logs/${check%%:*}" | cut -c 1-300
   fi
 done
 exit "$failed"

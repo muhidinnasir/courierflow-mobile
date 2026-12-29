@@ -1,0 +1,4 @@
+tags:
+  # Needs a running courierflow-api. See "Testing" in the README.
+  live:
+    skip: "Set COURIERFLOW_API_URL and run with --run-skipped --tags live"

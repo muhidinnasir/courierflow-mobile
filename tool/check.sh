@@ -18,7 +18,7 @@ trap 'rm -rf "$logs"' EXIT
 format=$!
 "${flutter[@]}" analyze --no-pub >"$logs/analyze" 2>&1 &
 analyze=$!
-"${flutter[@]}" test --no-pub --reporter=failures-only >"$logs/test" 2>&1 &
+"${flutter[@]}" test --no-pub --timeout=30s --reporter=failures-only >"$logs/test" 2>&1 &
 tests=$!
 
 failed=0
